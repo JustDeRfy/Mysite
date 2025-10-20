@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaming Club</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body>
+    <header class="modern-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <a href="#features" class="logo-link">
+                    <i data-lucide="gamepad-2" class="logo-icon"></i>
+                    <span class="logo-text">Gaming Club</span>
+                </a>
+            </div>
+            
+            <nav class="main-nav">
+                <a href="#features" class="nav-link">Главная</a>
+                <a href="marketplace.html" class="nav-link">Каталог</a>
+                <a href="community.html" class="nav-link">Сообщество</a>
+                <a href="esports.html" class="nav-link">Эспорт</a>
+                <a href="tech.html" class="nav-link">Техника</a>
+            </nav>
+            
+            <div class="header-actions">
+                <!-- Здесь можно добавить другие действия, например профиль пользователя -->
+            </div>
+        </div>
+    </header>
+    
+    <div class="main-content">
+        <div class="welcome-section">
+            <h2>Добро пожаловать в Gaming Club</h2>
+            <p>Ваш надёжный источник новостей, обзоров и всего, что связано с миром видеоигр. Мы предоставляем актуальную информацию о последних релизах, технологиях и трендах в игровой индустрии.</p>
+        </div>
+        
+        <div class="features-grid" id="features">
+            <div class="feature-card" onclick="scrollToSection('news')">
+                <h3><i data-lucide="newspaper"></i> Последние новости</h3>
+                <p>Следите за самыми свежими новостями из мира игр. Мы оперативно освещаем все важные события и анонсы.</p>
+            </div>
+            
+            <div class="feature-card" onclick="scrollToSection('reviews')">
+                <h3><i data-lucide="file-text"></i> Обзоры игр</h3>
+                <p>Подробные и честные обзоры новых игр от наших экспертов. Узнайте всё о геймплее, графике и особенностях.</p>
+            </div>
+            
+            <div class="feature-card" onclick="window.location.href='tech.html'">
+                <h3><i data-lucide="settings"></i> Технические статьи</h3>
+                <p>Глубокий анализ игровых технологий, сравнение железа и советы по оптимизации производительности.</p>
+            </div>
+            
+            <div class="feature-card" onclick="window.location.href='esports.html'">
+                <h3><i data-lucide="trophy"></i> Эспорт</h3>
+                <p>Охват киберспортивных событий, турниров и достижений профессиональных игроков.</p>
+            </div>
+            
+            <div class="feature-card" onclick="window.location.href='community.html'">
+                <h3><i data-lucide="users"></i> Сообщество</h3>
+                <p>Присоединяйтесь к нашему активному сообществу геймеров. Обсуждайте игры и делитесь опытом.</p>
+            </div>
+            
+            <div class="feature-card" onclick="scrollToSection('mobile')">
+                <h3><i data-lucide="smartphone"></i> Мобильные игры</h3>
+                <p>Отдельная секция для любителей мобильного гейминга с обзорами лучших мобильных игр.</p>
+            </div>
+        </div>
+        
+        <!-- Секция новостей -->
+        <section id="news" class="content-section">
+            <h2><i data-lucide="newspaper"></i> Последние новости</h2>
+            <div class="news-grid">
+                <div class="news-card">
+                    <h3>Новый релиз Cyberpunk 2077: Phantom Liberty</h3>
+                    <p>CD Projekt RED анонсировала крупное обновление для Cyberpunk 2077 с новым контентом и исправлениями.</p>
+                    <span class="news-date">15 января 2024</span>
+                </div>
+                <div class="news-card">
+                    <h3>PlayStation 5 Pro: слухи и ожидания</h3>
+                    <p>Инсайдеры сообщают о возможном анонсе PlayStation 5 Pro в ближайшие месяцы.</p>
+                    <span class="news-date">12 января 2024</span>
+                </div>
+                <div class="news-card">
+                    <h3>NVIDIA RTX 5090: новые детали</h3>
+                    <p>Появились новые утечки о производительности флагманской видеокарты NVIDIA.</p>
+                    <span class="news-date">10 января 2024</span>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Секция обзоров -->
+        <section id="reviews" class="content-section">
+            <h2><i data-lucide="file-text"></i> Обзоры игр</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <h3>Baldur's Gate 3 - Обзор</h3>
+                    <p>Подробный разбор новой RPG от Larian Studios. Оценка: 9.5/10</p>
+                    <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                </div>
+                <div class="review-card">
+                    <h3>Spider-Man 2 - Анализ</h3>
+                    <p>Впечатления от новой части приключений Человека-паука на PlayStation 5.</p>
+                    <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                </div>
+                <div class="review-card">
+                    <h3>Starfield - Обзор</h3>
+                    <p>Космическая RPG от Bethesda: плюсы, минусы и общие впечатления.</p>
+                    <div class="review-rating">⭐⭐⭐⭐</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Секция мобильных игр -->
+        <section id="mobile" class="content-section">
+            <h2><i data-lucide="smartphone"></i> Мобильные игры</h2>
+            <div class="mobile-grid">
+                <div class="mobile-card">
+                    <h3>Genshin Impact</h3>
+                    <p>Популярная gacha RPG с открытым миром и красивой графикой.</p>
+                    <span class="mobile-platform">iOS / Android</span>
+                </div>
+                <div class="mobile-card">
+                    <h3>PUBG Mobile</h3>
+                    <p>Королевская битва на мобильных устройствах с миллионами игроков.</p>
+                    <span class="mobile-platform">iOS / Android</span>
+                </div>
+                <div class="mobile-card">
+                    <h3>Honkai: Star Rail</h3>
+                    <p>Новая космическая RPG от создателей Genshin Impact.</p>
+                    <span class="mobile-platform">iOS / Android</span>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <p>📧 example@gmail.com</p>
+                <p>📞 +380 (099) 123-45-67</p>
+                <p>📍 Львов, Украина</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Социальные сети</h3>
+                <p>🐦 Twitter: @gaming_source</p>
+                <p>📘 Facebook: Gaming Source</p>
+                <p>📷 Instagram: @gaming_source</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Информация</h3>
+                <p>© 2024 Gaming Club</p>
+                <p>Все права защищены</p>
+                <p>Политика конфиденциальности</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Функция для плавной прокрутки к секциям
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Инициализация иконок Lucide
+            lucide.createIcons();
+            
+            const cards = document.querySelectorAll('.feature-card');
+            
+            cards.forEach(card => {
+                card.addEventListener('mousemove', function(e) {
+                    const rect = card.getBoundingClientRect();
+                    const x = ((e.clientX - rect.left) / rect.width) * 100;
+                    const y = ((e.clientY - rect.top) / rect.height) * 100;
+                    
+                    card.style.setProperty('--mouse-x', x + '%');
+                    card.style.setProperty('--mouse-y', y + '%');
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    card.style.setProperty('--mouse-x', '50%');
+                    card.style.setProperty('--mouse-y', '50%');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

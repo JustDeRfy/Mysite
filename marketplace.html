@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог игр - Gaming Club</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body>
+    <header class="modern-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <a href="index.html" class="logo-link">
+                    <i data-lucide="gamepad-2" class="logo-icon"></i>
+                    <span class="logo-text">Gaming Club</span>
+                </a>
+            </div>
+            
+            <nav class="main-nav">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="marketplace.html" class="nav-link">Каталог</a>
+                <a href="community.html" class="nav-link">Сообщество</a>
+                <a href="esports.html" class="nav-link">Эспорт</a>
+                <a href="tech.html" class="nav-link">Техника</a>
+            </nav>
+            
+            <div class="header-actions">
+                <!-- Здесь можно добавить другие действия, например профиль пользователя -->
+            </div>
+        </div>
+    </header>
+    
+    <div class="main-content">
+        <div class="welcome-section">
+            <h2><i data-lucide="shopping-cart"></i> Каталог игр</h2>
+            <p>Покупайте лучшие игры по выгодным ценам! У нас есть самые популярные и новейшие игры для всех платформ.</p>
+        </div>
+        
+        <!-- Поиск и фильтры -->
+        <div class="search-section">
+            <div class="search-bar">
+                <i data-lucide="search"></i>
+                <input type="text" id="searchInput" placeholder="Поиск игр..." onkeyup="filterGames()">
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterByCategory('all')">Все игры</button>
+                <button class="filter-btn" onclick="filterByCategory('action')">Экшен</button>
+                <button class="filter-btn" onclick="filterByCategory('rpg')">RPG</button>
+                <button class="filter-btn" onclick="filterByCategory('shooter')">Шутеры</button>
+                <button class="filter-btn" onclick="filterByCategory('adventure')">Приключения</button>
+            </div>
+        </div>
+        
+        <!-- Каталог игр -->
+        <div class="games-grid" id="gamesGrid">
+            <div class="game-card" data-category="rpg" data-name="cyberpunk 2077">
+                <div class="game-image">
+                    <div class="game-placeholder">
+                        <i data-lucide="gamepad-2"></i>
+                    </div>
+                    <div class="game-discount">-50%</div>
+                </div>
+                <div class="game-info">
+                    <h3>Cyberpunk 2077</h3>
+                    <p>Открытый мир, RPG, Cyberpunk</p>
+                    <div class="game-rating">
+                        <span class="stars">⭐⭐⭐⭐⭐</span>
+                        <span class="rating-text">4.5/5</span>
+                    </div>
+                    <div class="game-price">
+                        <span class="old-price">₴1,200</span>
+                        <span class="current-price">₴600</span>
+                    </div>
+                    <button class="buy-btn" onclick="addToCart('Cyberpunk 2077', 600)">
+                        <i data-lucide="shopping-cart"></i> Купить
+                    </button>
+                </div>
+            </div>
+            
+            <div class="game-card" data-category="rpg" data-name="the witcher 3">
+                <div class="game-image">
+                    <div class="game-placeholder">
+                        <i data-lucide="sword"></i>
+                    </div>
+                    <div class="game-discount">-30%</div>
+                </div>
+                <div class="game-info">
+                    <h3>The Witcher 3: Wild Hunt</h3>
+                    <p>RPG, Фэнтези, Открытый мир</p>
+                    <div class="game-rating">
+                        <span class="stars">⭐⭐⭐⭐⭐</span>
+                        <span class="rating-text">4.8/5</span>
+                    </div>
+                    <div class="game-price">
+                        <span class="old-price">₴800</span>
+                        <span class="current-price">₴560</span>
+                    </div>
+                    <button class="buy-btn" onclick="addToCart('The Witcher 3', 560)">
+                        <i data-lucide="shopping-cart"></i> Купить
+                    </button>
+                </div>
+            </div>
+            
+            <div class="game-card" data-category="shooter" data-name="doom eternal">
+                <div class="game-image">
+                    <div class="game-placeholder">
+                        <i data-lucide="zap"></i>
+                    </div>
+                    <div class="game-discount">-25%</div>
+                </div>
+                <div class="game-info">
+                    <h3>DOOM Eternal</h3>
+                    <p>Шутер, Экшен, Демоны</p>
+                    <div class="game-rating">
+                        <span class="stars">⭐⭐⭐⭐⭐</span>
+                        <span class="rating-text">4.6/5</span>
+                    </div>
+                    <div class="game-price">
+                        <span class="old-price">₴1,000</span>
+                        <span class="current-price">₴750</span>
+                    </div>
+                    <button class="buy-btn" onclick="addToCart('DOOM Eternal', 750)">
+                        <i data-lucide="shopping-cart"></i> Купить
+                    </button>
+                </div>
+            </div>
+            
+            <div class="game-card" data-category="action" data-name="grand theft auto v">
+                <div class="game-image">
+                    <div class="game-placeholder">
+                        <i data-lucide="car"></i>
+                    </div>
+                    <div class="game-discount">-40%</div>
+                </div>
+                <div class="game-info">
+                    <h3>Grand Theft Auto V</h3>
+                    <p>Экшен, Открытый мир, Криминал</p>
+                    <div class="game-rating">
+                        <span class="stars">⭐⭐⭐⭐⭐</span>
+                        <span class="rating-text">4.7/5</span>
+                    </div>
+                    <div class="game-price">
+                        <span class="old-price">₴900</span>
+                        <span class="current-price">₴540</span>
+                    </div>
+                    <button class="buy-btn" onclick="addToCart('GTA V', 540)">
+                        <i data-lucide="shopping-cart"></i> Купить
+                    </button>
+                </div>
+            </div>
+            
+            <div class="game-card" data-category="adventure" data-name="red dead redemption 2">
+                <div class="game-image">
+                    <div class="game-placeholder">
+                        <i data-lucide="horse"></i>
+                    </div>
+                    <div class="game-discount">-35%</div>
+                </div>
+                <div class="game-info">
+                    <h3>Red Dead Redemption 2</h3>
+                    <p>Приключения, Вестерн, Открытый мир</p>
+                    <div class="game-rating">
+                        <span class="stars">⭐⭐⭐⭐⭐</span>
+                        <span class="rating-text">4.9/5</span>
+                    </div>
+                    <div class="game-price">
+                        <span class="old-price">₴1,100</span>
+                        <span class="current-price">₴715</span>
+                    </div>
+                    <button class="buy-btn" onclick="addToCart('RDR2', 715)">
+                        <i data-lucide="shopping-cart"></i> Купить
+                    </button>
+                </div>
+            </div>
+            
+            <div class="game-card" data-category="action" data-name="elden ring">
+                <div class="game-image">
+                    <div class="game-placeholder">
+                        <i data-lucide="shield"></i>
+                    </div>
+                    <div class="game-discount">-20%</div>
+                </div>
+                <div class="game-info">
+                    <h3>Elden Ring</h3>
+                    <p>Экшен, RPG, Souls-like</p>
+                    <div class="game-rating">
+                        <span class="stars">⭐⭐⭐⭐⭐</span>
+                        <span class="rating-text">4.8/5</span>
+                    </div>
+                    <div class="game-price">
+                        <span class="old-price">₴1,500</span>
+                        <span class="current-price">₴1,200</span>
+                    </div>
+                    <button class="buy-btn" onclick="addToCart('Elden Ring', 1200)">
+                        <i data-lucide="shopping-cart"></i> Купить
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Корзина -->
+        <div class="cart-section" id="cartSection" style="display: none;">
+            <h2><i data-lucide="shopping-bag"></i> Корзина</h2>
+            <div class="cart-items" id="cartItems"></div>
+            <div class="cart-total">
+                <span>Итого: <span id="cartTotal">₴0</span></span>
+                <button class="checkout-btn" onclick="checkout()">
+                    <i data-lucide="credit-card"></i> Оформить заказ
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <p>📧 example@gmail.com</p>
+                <p>📞 +380 (099) 123-45-67</p>
+                <p>📍 Львов, Украина</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Социальные сети</h3>
+                <p>🐦 Twitter: @gaming_source</p>
+                <p>📘 Facebook: Gaming Source</p>
+                <p>📷 Instagram: @gaming_source</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Информация</h3>
+                <p>© 2024 Gaming Club</p>
+                <p>Все права защищены</p>
+                <p>Политика конфиденциальности</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        let cart = [];
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            lucide.createIcons();
+        });
+        
+        function filterGames() {
+            const searchInput = document.getElementById('searchInput');
+            const searchTerm = searchInput.value.toLowerCase();
+            const gameCards = document.querySelectorAll('.game-card');
+            
+            gameCards.forEach(card => {
+                const gameName = card.getAttribute('data-name');
+                if (gameName.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+        
+        function filterByCategory(category) {
+            // Обновляем активную кнопку
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            const gameCards = document.querySelectorAll('.game-card');
+            
+            gameCards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+        
+        function addToCart(gameName, price) {
+            cart.push({ name: gameName, price: price });
+            updateCart();
+            showCart();
+        }
+        
+        function updateCart() {
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            cartItems.innerHTML = '';
+            let total = 0;
+            
+            cart.forEach((item, index) => {
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <span>${item.name}</span>
+                    <span>₴${item.price}</span>
+                    <button onclick="removeFromCart(${index})" class="remove-btn">
+                        <i data-lucide="x"></i>
+                    </button>
+                `;
+                cartItems.appendChild(cartItem);
+                total += item.price;
+            });
+            
+            cartTotal.textContent = `₴${total}`;
+            lucide.createIcons();
+        }
+        
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+            if (cart.length === 0) {
+                hideCart();
+            }
+        }
+        
+        function showCart() {
+            document.getElementById('cartSection').style.display = 'block';
+        }
+        
+        function hideCart() {
+            document.getElementById('cartSection').style.display = 'none';
+        }
+        
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Корзина пуста!');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            alert(`Заказ оформлен! Сумма: ₴${total}\nСпасибо за покупку!`);
+            cart = [];
+            updateCart();
+            hideCart();
+        }
+    </script>
+</body>
+</html>
